@@ -48,48 +48,82 @@ async function sync(){
  results.forEach(addProject);filter()
 }
 sync().catch(()=>{});filter();
-const c=$('#orbit'), ctx=c.getContext('2d'), tau=2*Math.PI;
-let angle=.46, width=0,height=0,frame=0,prev=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,onscreen=true,aim=0;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const c=$('#orbit'),ctx=c.getContext('2d'),tau=2*Math.PI;
+let w,h,angle=.07,yaw=.2,pitch=0,aim=.2,tilt=0,shape=0,dest=0,drag=null,frame=0,prev=0,paused=motion.matches,onscreen=true;
 function resize(){
- const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);width=r.width;height=r.height;
- c.width=Math.round(width*d);c.height=Math.round(height*d);ctx.setTransform(d,0,0,d,0,0);paint()
+ w=c.clientWidth;h=c.clientHeight;
+ const d=Math.min(1.7,devicePixelRatio);c.width=w*d;c.height=h*d;
+ ctx.setTransform(d,0,0,d,0,0);paint()
 }
+// Sweep a ribbed sleeve around a deforming closed curve; sort rings by projected depth.
 function paint(){
- const b=getComputedStyle(root),blue=b.getPropertyValue('--ac'),bg=b.getPropertyValue('--bg'),dim=b.getPropertyValue('--line');
- ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(width*.505,height*.475);const s=Math.min(width/590,height/455);ctx.scale(s,s);
- ctx.strokeStyle=dim;ctx.lineWidth=1;
- for(let i=0;i<2;i++){ctx.beginPath();ctx.ellipse(0,0,277,117,i?-.48:.48,0,tau);ctx.stroke()}
- ctx.save();ctx.rotate(-.37);let paths=[];
- // Project a family of rings along an oscillating torus. Paint the back rings first.
- for(let j=0;j<126;j++){
-  let t=j*tau/126, z=Math.sin(2*t+angle)*67, radius=142+Math.cos(3*t-angle)*19;
-  let x=radius*Math.cos(t),y=radius*Math.sin(t),r=58+21*Math.sin(3*t+angle);
-  let twist=.90+.22*Math.sin(angle+aim*.6);
-  let co=Math.cos(twist),si=Math.sin(twist);
-  const p=new Path2D();
-  for(let k=0;k<=52;k++){
-   const a=k*tau/52,X=x+r*Math.cos(a)*Math.cos(t),Y=y+r*Math.cos(a)*Math.sin(t),Z=z+r*Math.sin(a);
-   if(!k)p.moveTo(X,co*Y+si*Z);else p.lineTo(X,co*Y+si*Z)
-  }
-  paths.push({z:y*si-z*co,p})
+ const dark=root.classList.contains('dark'),line=dark?'#e9f0ff':'#111722';
+ const S=Math.min(w,h)/520;
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w*.5,h*.48);ctx.scale(S,S);
+ ctx.lineWidth=1;ctx.strokeStyle=line;ctx.globalAlpha=.22;
+ for(const i of [-1,1])for(const j of [-1,1]){
+  const x=i*(w/S*.47),y=j*(h/S*.426);
+  ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke()
  }
- paths.sort((a,b)=>a.z-b.z);ctx.lineWidth=1.3;
- for(const p of paths){ctx.fillStyle=bg;ctx.globalAlpha=.16;ctx.fill(p.p);ctx.strokeStyle=blue;ctx.globalAlpha=.82+.15*p.z/200;ctx.stroke(p.p)}
- ctx.restore();ctx.globalAlpha=1;ctx.rotate(-.48);
- const t=angle*.73+.35;
- ctx.beginPath();ctx.arc(277*Math.cos(t),117*Math.sin(t),8,0,tau);ctx.fillStyle='#ff602c';ctx.fill();
- ctx.restore()
+ ctx.rotate(-.36+tilt*.22);ctx.beginPath();ctx.ellipse(0,0,254,107,-.12,0,tau);ctx.stroke();
+ const paths=[],N=w<450?126:176;
+ const a=.61+.23*Math.sin(angle)+pitch+shape*.28,si=Math.sin(a),co=Math.cos(a);
+ for(let j=0;j<N;j++){
+  const t=j*tau/N,X=t+yaw+angle*.27,R=143+shape*31*Math.cos(3*t),twist=t*3+angle;
+  const r=63+Math.sin(twist)*22+shape*10,z=64*Math.sin(2*t+angle)+shape*40*Math.cos(twist);
+  const cos=Math.cos(X),sin=Math.sin(X),path=new Path2D();
+  for(let k=0;k<=50;k++){
+   const p=k/50*tau,d=R+r*Math.cos(p),Z=z+r*Math.sin(p),x=d*cos,y=d*sin;
+   path.lineTo(x,y*co+Z*si)
+  }
+  path.closePath();paths.push({z:R*sin*si-z*co,path,t})
+ }
+ paths.sort((a,b)=>a.z-b.z);ctx.lineWidth=1.55;
+ for(const p of paths){
+  const tone=Math.max(0,Math.min(1,(p.z+190)/370));
+  const light=Math.round((dark?54:30)+27*tone+5*Math.sin(p.t*7+angle));
+  ctx.fillStyle=dark?'#0e1119':'#f6f6f2';ctx.globalAlpha=.32;ctx.fill(p.path);
+  ctx.strokeStyle='hsl('+(231-13*tone)+' 98% '+light+'%)';ctx.globalAlpha=.97;ctx.stroke(p.path)
+ }
+ ctx.rotate(-.12);ctx.fillStyle='#ff582b';ctx.beginPath();ctx.arc(254*Math.cos(angle*1.45+.46),107*Math.sin(angle*1.45+.46),9,0,tau);ctx.fill();ctx.restore()
 }
-function step(t){frame=0;if(paused||!onscreen||document.hidden)return;
- if(t-prev>42){angle+=Math.min(t-prev,85)*.00029;prev=t;paint()}
+function step(t){
+ frame=0;if(paused||!onscreen||document.hidden)return;
+ if(t-prev>=32){angle+=Math.min(t-prev,80)*.00042;prev=t;
+  yaw+=(aim-yaw)*.12;pitch+=(tilt-pitch)*.12;shape+=(dest-shape)*.072;paint()}
  frame=requestAnimationFrame(step)
 }
-function run(){if(frame)cancelAnimationFrame(frame);frame=0;
+function run(){cancelAnimationFrame(frame);
  $('#pause').textContent=paused?'▶':'Ⅱ';$('#pause').setAttribute('aria-label',paused?'继续轨道动效':'暂停轨道动效');
  if(!paused&&onscreen&&!document.hidden)frame=requestAnimationFrame(step)
 }
-c.addEventListener('pointermove',e=>{if(!paused)aim=(e.offsetX/width-.5)*1.8});
-$('#pause').onclick=()=>{paused=!paused;run()};document.addEventListener('visibilitychange',run);
+$('#pause').onclick=()=>{paused=!paused;run()};
+$('#morph').onclick=()=>{dest=1-dest;$('#morph').textContent=dest?'02 / FLUX　→':'01 / ORBIT　→';if(paused){shape=dest;paint()}};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,a:aim,p:tilt};c.classList.add('grab')};
+c.onpointermove=e=>{if(drag){
+ aim=drag.a+(e.clientX-drag.x)*.009;tilt=drag.p+(e.clientY-drag.y)*.008;
+ if(paused){yaw=aim;pitch=tilt;paint()}
+}else if(!paused&&e.pointerType==='mouse'){aim+=e.movementX*.0018;tilt+=(e.offsetY/h-.5-tilt)*.05}};
+c.onlostpointercapture=()=>{drag=null;c.classList.remove('grab')};
+document.addEventListener('visibilitychange',run);
 new ResizeObserver(resize).observe(c);
-new IntersectionObserver(entries=>{onscreen=entries[0].isIntersecting;run()}).observe(c);
+new IntersectionObserver(es=>{onscreen=es[0].isIntersecting;run()}).observe(c);
 resize();run();
+function pop(){
+ if(motion.matches)return;
+ Array.from(document.querySelectorAll('article:not([hidden])')).slice(0,12).forEach((a,i)=>a.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0'}],{duration:380,delay:i*48,fill:'backwards'}))
+}
+$('#mode').onclick=e=>{
+ const row=$('#list').classList.toggle('rows');e.currentTarget.textContent=row?'⊞　网格视图':'☰　列表视图';
+ e.currentTarget.setAttribute('aria-pressed',String(row));pop()
+};
+$('.buttons').addEventListener('click',pop);
+$('#list').onpointermove=e=>{
+ if(motion.matches||e.pointerType!=='mouse')return;
+ const b=e.target.closest('.visual');if(!b)return;
+ const r=b.getBoundingClientRect(),x=(e.clientX-r.x)/r.width-.5,y=(e.clientY-r.y)/r.height-.5;
+ b.style.setProperty('--x',x);b.style.setProperty('--y',y);
+};
+const enter=new IntersectionObserver(([e])=>{if(e.isIntersecting){pop();enter.disconnect()}});
+enter.observe($('#list'));
