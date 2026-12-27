@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>桃乐丝 Dorothy · 本地桌面伙伴 | Oppen / Lab</title>
+<meta name="description" content="下载桃乐丝 Dorothy Windows x64 桌面版。经历和聊天记录保存在本机，支持日常陪伴、记忆回顾与可选的多渠道创作。">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../site.css">
+<style>
+html{--ac:#26735d}html.dark{--ac:#91dabb}
+.intro{display:grid;grid-template-columns:40fr 60fr;gap:5%;align-items:center;padding:clamp(44px,7vw,110px) 0}
+h1{font-size:clamp(54px,6.6vw,96px);letter-spacing:-.055em;margin:26px 0}
+h1 span{display:block;font:italic 0.78em Georgia,serif;letter-spacing:-.04em}
+p,figcaption{color:var(--soft)}.intro p:not(.label){max-width:26em;font-size:17px}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:30px 0 12px}
+.actions a{white-space:nowrap}.actions .cta{background:#175442;color:white}.cta:hover{background:#26735d}
+figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px #153b3024}
+figcaption{margin-top:20px;font-size:13px;text-align:center}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;padding:48px 0;border-top:1px solid var(--line)}
+.notes h2{font-size:23px;margin:12px 0}.notes small{color:var(--ac)}
+.install{border-top:1px solid var(--line);padding:38px 0;line-height:2}.install a,.meta a{text-decoration:underline;text-underline-offset:4px}
+.meta{color:var(--soft);font-size:13px}.install ol{padding-left:1.5em}code{overflow-wrap:anywhere}
+@media(max-width:850px){.intro,.notes{grid-template-columns:1fr;gap:32px}h1 span{display:inline-block;margin-left:.35em}.intro p:not(.label){max-width:100%}}
+@media(max-width:520px){h1{font-size:12vw}.nav nav{gap:12px}.nav nav a{display:inline}.logo span{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="../"><img src="../mark.svg" width="33" height="33" alt="">OPPEN<span> / LAB</span></a>
+<nav><a href="../#work">全部项目</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy">源码 ↗</a><button id="night" aria-label="切换明暗主题">◐</button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<p class="mono label"><i></i>02 / LOCAL AI &nbsp; · &nbsp; WINDOWS x64</p>
+<h1>桃乐丝<span>Dorothy</span></h1>
+<p>从第一次见面开始，她没有现成的共同回忆。聊聊今天发生的小事，过一阵子再一起翻看，看看哪些经历改变了她的选择。</p>
+<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.6.0/Dorothy-1.6.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#install">安装说明 ↓</a></div>
+<div class="meta">v1.6.0 &nbsp; · &nbsp; ZIP 约 386 MB &nbsp; · &nbsp; <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.6.0/Dorothy-1.6.0-windows-x64.zip.sha256">SHA-256 校验</a></div>
+</div>
+<figure><a href="welcome.png"><img src="welcome.png" width="1224" height="773" alt="桃乐丝首次见面时的本地对话窗口，右侧显示精力、饱腹感和睡眠压力"></a><figcaption>初次见面 · 早期版本界面，点击查看原图</figcaption></figure>
+</section>
+<section class="notes" aria-label="功能">
+<div><small>01 / DAILY</small><h2>和她过一天</h2><p>聊天之外，也可以看看她饿不饿、累不累。睡着后，她会暂停互动，等你叫醒她。</p></div>
+<div><small>02 / MEMORY</small><h2>回看共同经历</h2><p>聊天和记忆保存在你的电脑上。可以回看过往对话、标记重要片段，也能为不同个体分别保留档案。</p></div>
+<div><small>03 / STUDIO</small><h2>让她自己选题</h2><p>单独授权后，她可以从公开字幕和文案中找灵感，写评论、构思短片，也可以选择不行动。私聊不作为创作素材。</p></div>
+</section>
+<section id="install" class="install"><h2>下载后，怎么开始？</h2>
+<ol><li>将 ZIP 完整解压到可写的文件夹，双击最外层的 <code>Dorothy.exe</code>。桌面版已包含运行环境。</li>
+<li>首次使用可以只在本机聊天。升级请优先使用内置更新，并备份原目录中的 <code>local</code> 文件夹。</li>
+<li>多渠道功能默认关闭。生成评论和分镜需开启语言服务，制片另需本机 ComfyUI、MiniMax H3 和 FFmpeg。发布需单独授权。</li></ol>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/main/continuity/README.md">专号与创作指南 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/latest">最新版本 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/issues">反馈问题 ↗</a>
+</section>
+</main>
+<script>
+const root=document.documentElement;
+try{root.classList.toggle('dark',localStorage.getItem('oppen-theme')==='dark')}catch{}
+document.getElementById('night').onclick=()=>{
+ const dark=root.classList.toggle('dark');
+ try{localStorage.setItem('oppen-theme',dark?'dark':'light')}catch{}
+};
+</script>
+</body></html>
