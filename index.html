@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5ef"><meta name="description" content="Oppen 的个人项目站。下载潮汐桌面、Dorothy，探索 Blender 建模工作流和更多开源工具。">
+<title>Oppen — 个人项目站</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="./" aria-label="Oppen 首页"><img src="mark.svg" width="33" height="33" alt="">OPPEN<span> / LAB</span></a>
+<nav><a href="#work">项目</a><a href="#about">关于</a><a href="https://github.com/oppenheimerscott22-cyber">GitHub ↗</a><button id="night" aria-label="切换明暗主题" title="切换明暗主题">◐</button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="copy"><p class="mono label"><i></i> PERSONAL PROJECTS &nbsp; / &nbsp; 独立开发</p>
+<h1>Oppen<span>.</span></h1><p class="intro">我在这里发布自己用的桌面工具、AI 应用，<br>还有一些让创作更顺手的小项目。</p>
+<a class="cta" href="#work">浏览项目 <b>↓</b></a><a class="secondary" href="/TideDock/">下载潮汐桌面 ↗</a>
+</div>
+<div class="art"><canvas id="orbit" aria-hidden="true"></canvas><div class="artnote mono"><span>FIG. 01 &nbsp; / &nbsp; ORBIT</span><button id="pause" aria-label="暂停轨道动效">Ⅱ</button></div></div>
+</section>
+<section id="work">
+<div class="bar"><h2>项目目录 <sup id="total">03</sup></h2>
+<div class="buttons" aria-label="项目筛选"><button aria-pressed="true">全部</button><button aria-pressed="false">桌面工具</button><button aria-pressed="false">AI 应用</button><button aria-pressed="false">创作工具</button></div>
+<label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="q" type="search" placeholder="搜索项目" aria-label="搜索项目"></label></div>
+<div class="list" id="list">
+<article data-type="桌面工具" data-name="TideDock Tide Desktop Windows C#">
+<a href="/TideDock/" class="visual tide" aria-label="潮汐桌面详情"><b>01 / WINDOWS</b><img src="TideDock.png" alt="" width="94" height="94"><div class="dock"><i></i><i></i><i></i><i></i><i></i></div></a>
+<div class="mid"><small>桌面工具 &nbsp; · &nbsp; WINDOWS 11 x64</small><h3><a href="/TideDock/">潮汐桌面</a> <em>1.0</em></h3>
+<p>在顶部看 AI 任务进度，在底部切换窗口。任务栏按屏幕伸展，四个独立面板支持液态和经典两种玻璃。</p></div>
+<div class="links"><a class="primary" href="/TideDock/">下载与安装 ↗</a><a href="https://github.com/oppenheimerscott22-cyber/TideDock">源码 ↗</a></div>
+</article>
+<article data-type="AI 应用" data-name="Dorothy 本地 Windows Python">
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy" class="visual dot" aria-label="Dorothy 项目"><b>02 / LOCAL AI</b><div class="eyes"><i></i><i></i></div></a>
+<div class="mid"><small>AI 应用 &nbsp; · &nbsp; WINDOWS x64</small><h3><a href="https://github.com/oppenheimerscott22-cyber/Dorothy">Dorothy</a></h3>
+<p>从日常交互中学习的本地桌面伙伴。可下载 Windows 免安装版，或从源码开始探索。</p></div>
+<div class="links"><a class="primary" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/latest">下载版本 ↗</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy">源码 ↗</a></div>
+</article>
+<article data-type="创作工具" data-name="Codex Python 3D Blender 建模">
+<a class="visual cube" href="https://github.com/oppenheimerscott22-cyber/blender-local-pipeline" aria-label="Blender 建模流程"><b>03 / WORKFLOW</b><div class="wire"><i></i><i></i><i></i></div></a>
+<div class="mid"><small>创作工具 &nbsp; · &nbsp; BLENDER / CODEX</small><h3><a href="https://github.com/oppenheimerscott22-cyber/blender-local-pipeline">Blender Local Pipeline</a></h3>
+<p>面向角色、道具和场景的中文建模技能。用同机位对比和数据检查，追踪每一次模型修改。</p></div>
+<div class="links"><a class="primary" href="https://github.com/oppenheimerscott22-cyber/blender-local-pipeline#readme">安装指南 ↗</a><a href="https://github.com/oppenheimerscott22-cyber/blender-local-pipeline">源码 ↗</a></div>
+</article>
+</div><p hidden id="empty" role="status">没有找到匹配的项目。<button id="reset">显示全部</button></p>
+</section>
+<footer id="about"><div><h2>关于 Oppen</h2><p>个人开发与创作项目的公开目录。下载包和更新记录随项目发布在 GitHub，问题反馈请使用对应仓库的 Issues。</p></div><a href="https://github.com/oppenheimerscott22-cyber?tab=repositories">全部公开仓库 ↗</a></footer>
+<div class="end mono"><span>© OPPEN &nbsp; / &nbsp; PROJECT INDEX</span><a href="#">回到顶部 ↑</a></div>
+</main></body></html>
