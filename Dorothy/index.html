@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>桃乐丝 Dorothy · 本地桌面伙伴 | Oppen / Lab</title>
-<meta name="description" content="下载桃乐丝 Dorothy Windows x64 桌面版。经历和聊天记录保存在本机，支持日常陪伴、记忆回顾与可选的多渠道创作。">
+<title>桃乐丝 Dorothy 1.9 · 记忆星图与本地桌面伙伴 | Oppen / Lab</title>
+<meta name="description" content="下载桃乐丝 Dorothy Windows x64 桌面版。经历和聊天记录保存在本机，记忆星图可追溯、关联和更正原话，环境管理中心支持按需维护组件和本机制片调度。">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../site.css">
 <style>
 html{--ac:#26735d}html.dark{--ac:#91dabb}
@@ -29,6 +29,19 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 .env summary::-webkit-details-marker{display:none}.env summary::after{margin-left:auto;content:"+";color:#a7ebc6;font-size:22px}.env details[open] summary::after{content:"−"}
 .env details p{font-size:15px;padding:6px 25px 5px 0}.env a{display:inline-block;color:#b2ebcd;text-decoration:underline;text-underline-offset:4px;margin-top:18px}
 @media(max-width:820px){.env{grid-template-columns:1fr;gap:24px}}
+.memory{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:7%;align-items:center;border-top:1px solid var(--line);padding:56px 0 68px}
+.memory h2{margin:12px 0 16px;font-size:clamp(28px,3.3vw,44px);letter-spacing:-.035em}
+.memory a,.memory small{color:var(--ac)}.guide a{text-decoration:underline;text-underline-offset:4px}
+.memory p{line-height:1.8}.memory ol{padding:0;margin:24px 0 20px;list-style:none;counter-reset:step}
+.memory li{counter-increment:step;border-top:1px solid var(--line);padding:14px 0 2px 36px;position:relative}
+.memory li::before{position:absolute;left:0;top:17px;content:"0" counter(step);font:13px ui-monospace,monospace;color:var(--ac)}
+.memory li p{font-size:15px;margin:5px 0}.memory code,.memory kbd{font-size:.94em;border:1px solid var(--line);color:var(--ac);padding:1px 5px;border-radius:5px}
+#memory,#environment{scroll-margin-top:48px}
+@media(max-width:520px),(min-width:851px) and (max-width:1260px){
+ .actions{display:grid;grid-template-columns:max-content max-content;gap:12px 23px}
+ .actions .cta{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:850px){.memory{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0 48px}}
 </style>
 </head>
 <body>
@@ -41,30 +54,40 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <div>
 <p class="mono label"><i></i>02 / LOCAL AI &nbsp; · &nbsp; WINDOWS x64</p>
 <h1>桃乐丝<span>Dorothy</span></h1>
-<p>从第一次见面开始，她没有现成的共同回忆。聊聊今天发生的小事，过一阵子再一起翻看，看看哪些经历改变了她的选择。</p>
-<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.7.0/Dorothy-1.7.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#environment">安装与环境 ↓</a></div>
-<div class="meta">v1.7.0 &nbsp; · &nbsp; ZIP 约 386 MiB &nbsp; · &nbsp; <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.7.0/Dorothy-1.7.0-windows-x64.zip.sha256">SHA-256 校验</a></div>
+<p>第一次见面时，她还没有和你的共同回忆。聊起一架望远镜，或许会想起买下它的那条小巷。打开记忆星图，就能找到当时说过的话。</p>
+<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.9.0/Dorothy-1.9.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#memory">记忆星图 ↓</a><a href="#environment">安装与环境 ↓</a></div>
+<div class="meta">v1.9.0 &nbsp; · &nbsp; ZIP 约 386 MiB &nbsp; · &nbsp; <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v1.9.0/Dorothy-1.9.0-windows-x64.zip.sha256">SHA-256 校验</a></div>
 </div>
-<figure><a href="welcome.png"><img src="welcome.png" width="1224" height="773" alt="桃乐丝首次见面时的本地对话窗口，右侧显示精力、饱腹感和睡眠压力"></a><figcaption>初次见面 · 早期版本界面，点击查看原图</figcaption></figure>
+<figure><a href="atlas.png"><img src="atlas.png" width="1266" height="823" alt="桃乐丝 1.9 记忆星图，以铜制望远镜为中心，连接银杏巷和白鹭湾的几段原话"></a><figcaption>记忆星图 · 1.9 桌面版实测，使用合成示例档案 · 点击放大</figcaption></figure>
 </section>
 <section class="notes" aria-label="功能">
 <div><small>01 / DAILY</small><h2>和她过一天</h2><p>聊天之外，也可以看看她饿不饿、累不累。睡着后，她会暂停互动，等你叫醒她。</p></div>
-<div><small>02 / MEMORY</small><h2>回看共同经历</h2><p>聊天和记忆保存在你的电脑上。可以回看过往对话、标记重要片段，也能为不同个体分别保留档案。</p></div>
+<div><small>02 / MEMORY</small><h2>让经历慢慢积累</h2><p>不同日子的独立经历可以加强回忆。久未提起的线索会淡出，原话不会因此删除。个体和联系人各有自己的记录。</p></div>
 <div><small>03 / STUDIO</small><h2>让她自己选题</h2><p>单独授权后，她可以从公开字幕和文案中找灵感，写评论、构思短片，也可以选择不行动。私聊不作为创作素材。</p></div>
 </section>
+<section id="memory" class="memory" aria-labelledby="memory-title">
+<div class="guide"><small>1.9 &nbsp; / &nbsp; MEMORY ATLAS</small><h2 id="memory-title">记得，也能改口</h2>
+<p>按 <kbd>Ctrl</kbd> + <kbd>8</kbd>，在本机查看已确认的原话。星图可以连接桌面、已绑定的 QQ 和抖音私信，不会拿刷到的视频当作两个人的共同经历。</p>
+<ol><li><strong>找一段记忆</strong><p>在相处页输入 <code>回忆：银杏巷</code>。也可以在星图里查找关键词，点中心打开原始记录。</p></li>
+<li><strong>遇到不同说法</strong><p>同一个字段出现两个答案时，先标成「待核对」。点「写更正」不会自动发送，补好新内容再由你确认。</p></li>
+<li><strong>保留或排除</strong><p>收藏可保留重要线索；排除后不再用于回忆，原文还可以从「经历」恢复。</p></li></ol>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v1.9.0/continuity/ATLAS.md">查看七层拟脑接入与验证 ↗</a></div>
+<figure><a href="corrections.png"><img src="corrections.png" width="1266" height="823" loading="lazy" alt="在星图中把两条先后说过的观测代号更正为月白，保留两条旧原话"></a><figcaption>更正后的记录仍可追溯 · 示例档案，不是预置记忆</figcaption></figure>
+</section>
 <section class="env" id="environment" aria-labelledby="env-title">
-<div><small>NEW IN 1.7 &nbsp; / &nbsp; WINDOWS</small><h2 id="env-title">环境管理中心</h2>
-<p>打开桌面版左侧的「环境管理中心」，就能查看电脑内存、显存和磁盘余量，检查本地模型和可选组件。检测在你的电脑上完成。</p>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v1.7.0/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
+<div><small>1.8 → 1.9 &nbsp; / &nbsp; WINDOWS</small><h2 id="env-title">环境管理中心</h2>
+<p>「本机检测」检查电脑、模型和服务。「组件维护」可查版本、升级、修复。「资源调度」可以把新渲染留到电脑空闲或指定时段。三项功能已合并到 1.9。</p>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v1.9.0/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
 <div>
 <details open><summary>只想聊天，要装什么？</summary><p>不用额外安装。解压包已含本地模型和运行环境。想使用云端语言服务，再到「模型」里填写自己的接口信息。</p></details>
+<details><summary>软件会自动升级吗？</summary><p>桃乐丝本身支持检查更新。第三方软件单独管理，默认不开启联网查版本。你可以按需查询 Edge、FFmpeg、ComfyUI Desktop；升级和原位修复都需逐项确认。新安装的 FFmpeg 和 ComfyUI 可请求安装位置，实际由安装器决定。</p></details>
 <details><summary>想接入 QQ 或抖音？</summary><p>抖音观看需要 Edge，缺少时可以在管理中心点「一键安装」。扫码登录、QQ 的 OneBot 适配器、抖音私信网关和发布授权需要单独配置。</p></details>
-<details><summary>想让桃乐丝制作短片？</summary><p>通过 WinGet 安装缺少的 FFmpeg 和 ComfyUI Desktop，完成首次设置后，在 8188 端口启动服务。选择 ComfyUI 的 models 文件夹，点「补齐权重」。全套约 41 GiB，另留至少 2 GiB。支持暂停续传和下载后校验。</p><p>制片预检要求可用物理内存 7 GiB、可提交内存 24 GiB、可用 CUDA 显存 6 GiB 和档案盘余量 1.5 GiB。满足门槛不代表一定能完成渲染。</p></details>
+<details><summary>想让桃乐丝制作短片？</summary><p>通过 WinGet 安装缺少的 FFmpeg 和 ComfyUI Desktop，完成首次设置后，在 8188 端口启动服务。选择 ComfyUI 的 models 文件夹，点「补齐权重」。全套约 41 GiB，另留至少 2 GiB。支持暂停续传和下载后校验。已有文件可深度校验，确认修复时保留旧件。</p><p>制片预检要求可用物理内存 7 GiB、可提交内存 24 GiB、可用 CUDA 显存 6 GiB 和档案盘余量 2 GiB。满足门槛不代表一定能完成渲染。</p></details>
 </div>
 </section>
 <section id="install" class="install"><h2>下载后，怎么开始？</h2>
 <ol><li>将 ZIP 完整解压到可写的文件夹，双击最外层的 <code>Dorothy.exe</code>。桌面版已包含运行环境。</li>
-<li>首次使用可以只在本机聊天。升级请优先使用内置更新，并备份原目录中的 <code>local</code> 文件夹。</li>
+<li>首次见面从空白经历开始。升级请优先打开「版本与更新」，保留 <code>local</code> 和备份；下载完成后正常退出，再打开原来的入口。</li>
 <li>如需扩展功能，打开「环境管理中心」，按需安装后点击「重新检测」。安装不会自动登录账号或开启发布。</li></ol>
 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/main/continuity/README.md">专号与创作指南 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/latest">最新版本 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/issues">反馈问题 ↗</a>
 </section>
