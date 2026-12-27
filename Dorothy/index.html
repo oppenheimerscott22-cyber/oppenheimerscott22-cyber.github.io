@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>桃乐丝 Dorothy 2.0 · 从经历中学习的桌面伙伴 | Oppen / Lab</title>
+<title>桃乐丝 Dorothy 2.0.1 · 从经历中学习的桌面伙伴 | Oppen / Lab</title>
 <meta name="description" content="下载桃乐丝 Dorothy Windows x64 桌面版。从空白经历开始，七层拟脑与本地个人权重共同参与下一次回应。用两组真实模型的合成回访实验，对比相同输入下的不同选择。支持记忆星图和环境管理中心。">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../site.css">
 <style>
@@ -63,6 +63,15 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
  .actions .cta{grid-column:1/-1;justify-self:start}
 }
 @media(max-width:850px){.memory{grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 0 48px}}
+.year-test{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:7%;padding:44px 0 54px;align-items:center}
+.year-test small,.year-test a,.year-metric strong{color:var(--ac)}
+.year-test a{margin-top:16px;text-decoration:underline;text-underline-offset:4px;display:inline-block}
+.year-test h2{font-size:clamp(23px,2.55vw,32px);line-height:1.5;margin:12px 0 15px;letter-spacing:-.025em}
+.year-test p{line-height:1.8;font-size:15px}.year-test div+div p{margin-top:15px;font-size:14px}
+.year-metric{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.year-metric strong{white-space:nowrap;font:600 clamp(28px,3.4vw,42px)/1.4 Arial,sans-serif}
+.year-metric strong span{color:var(--soft);font-size:.56em;font-weight:400}
+@media(max-width:850px){.year-test{grid-template-columns:1fr;gap:18px;padding:32px 0 44px}}
 </style>
 </head>
 <body>
@@ -76,8 +85,8 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <p class="mono label"><i></i>02 / LOCAL AI &nbsp; · &nbsp; WINDOWS x64</p>
 <h1>桃乐丝<span>Dorothy</span></h1>
 <p>今天想让她听你慢慢讲，还是一起想办法？第一次见面，她没有和你的共同经历。相处久了，同样一句话，她可能会有不同的回应。</p>
-<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.0/Dorothy-2.0.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#growth">选择对照 ↓</a><a href="#environment">安装与环境 ↓</a></div>
-<div class="meta">v2.0.0 &nbsp; · &nbsp; ZIP 约 386 MiB &nbsp; · &nbsp; <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.0/Dorothy-2.0.0-windows-x64.zip.sha256">SHA-256 校验</a></div>
+<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#growth">选择对照 ↓</a><a href="#environment">安装与环境 ↓</a></div>
+<div class="meta">v2.0.1 &nbsp; · &nbsp; ZIP 约 386 MiB &nbsp; · &nbsp; <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.0.1/Dorothy-2.0.1-windows-x64.zip.sha256">SHA-256 校验</a></div>
 </div>
 <figure><a href="growth.png"><img src="growth.png" width="1266" height="823" alt="桃乐丝 2.0 生长页：目前有五对有效回访，个人适配还在积累中，可暂停或重新积累"></a><figcaption>生长 · 2.0 桌面版实测，使用合成档案 · 点击放大</figcaption></figure>
 </section>
@@ -92,7 +101,7 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <ol><li><strong>先有相处，再有证据</strong><p>下次见面时，她才能核对上次预测的精力和负荷变化。没回复不算差评，睡觉、喂食和重复消息也不凑数。</p></li>
 <li><strong>同一个模型，不同的经历</strong><p>保留七层拟脑结构。每个个体与对话对象都有 444 个从零学习的本地预测系数，不预设人格、价值观或行为偏好。至少 12 对有效回访，跨 3 个记录日，两种回应各至少 4 对，预测比原来更准才会介入。</p></li>
 <li><strong>能坚持，也能改变</strong><p>新结果持续与过去不同，近期预测会重新学习，长期经历仍保留。可以按对象暂停或重新积累，不用删除聊天。</p></li></ol>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.0/continuity/GROWTH.md">看完整实测与局限 ↗</a></div>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.1/continuity/GROWTH.md">看完整实测与局限 ↗</a></div>
 <div class="trial" aria-labelledby="demo-title">
 <small>配对回放 &nbsp; / &nbsp; 合成经历</small>
 <h3 id="demo-title">同一句话，会选哪一种回应？</h3>
@@ -110,19 +119,28 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <noscript>启用 JavaScript 可拖动标记或切换对照。</noscript>
 </div>
 </section>
+<section class="year-test" aria-labelledby="year-title" id="year">
+<div><small>365 天 &nbsp; / &nbsp; 模拟实验</small>
+<h2 id="year-title">半年后，换一种相处节奏</h2>
+<p>让两个从空白开始的个体每天相遇两次。到第 180 天，把各自的档案复制一份。一份延续原来的回访规律，另一份改变回应方式和回访间隔之间的关系。第 365 天，用同一组 24 句话提问。</p>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.1/continuity/GROWTH_FOLLOWUP.md">查看实验方法和全部结果 ↗</a></div>
+<div><div class="year-metric"><span>原规律延续，倾向保持</span><strong>23 <span>/ 24</span></strong></div>
+<div class="year-metric"><span>回访规律改变，倾向反转</span><strong>18 <span>/ 24</span></strong></div>
+<p>比较的是谁更可能选择倾听。两份结果都用同一个空白会话，只换入各自学到的个人权重。2,200 轮均为合成对话，不是 24 位真人；另一组短期实验没有出现方向反转。</p></div>
+</section>
 <section id="memory" class="memory" aria-labelledby="memory-title">
 <div class="guide"><small>1.9 &nbsp; / &nbsp; MEMORY ATLAS</small><h2 id="memory-title">记得，也能改口</h2>
 <p>按 <kbd>Ctrl</kbd> + <kbd>8</kbd>，在本机查看已确认的原话。星图可以连接桌面、已绑定的 QQ 和抖音私信，不会拿刷到的视频当作两个人的共同经历。</p>
 <ol><li><strong>找一段记忆</strong><p>在相处页输入 <code>回忆：银杏巷</code>。也可以在星图里查找关键词，点中心打开原始记录。</p></li>
 <li><strong>遇到不同说法</strong><p>同一个字段出现两个答案时，先标成「待核对」。点「写更正」不会自动发送，补好新内容再由你确认。</p></li>
-<li><strong>保留或排除</strong><p>收藏可保留重要线索；排除后不再用于回忆，原文还可以从「经历」恢复。</p></li></ol>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.0/continuity/ATLAS.md">查看七层拟脑接入与验证 ↗</a></div>
+<li><strong>保留或排除</strong><p>问「你记住了什么？」可回看最近五条合适的收藏。2.0.1 修复了私密记录挤掉有效收藏的问题。排除的原话仍可从「经历」恢复。</p></li></ol>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.1/continuity/ATLAS.md">查看七层拟脑接入与验证 ↗</a></div>
 <figure><a href="corrections.png"><img src="corrections.png" width="1266" height="823" loading="lazy" alt="在星图中把两条先后说过的观测代号更正为月白，保留两条旧原话"></a><figcaption>更正后的记录仍可追溯 · <a href="atlas.png">查看原始星图 ↗</a></figcaption></figure>
 </section>
 <section class="env" id="environment" aria-labelledby="env-title">
 <div><small>1.8 → 1.9 &nbsp; / &nbsp; WINDOWS</small><h2 id="env-title">环境管理中心</h2>
 <p>「本机检测」检查电脑、模型和服务。「组件维护」可查版本、升级、修复。「资源调度」可以把新渲染留到电脑空闲或指定时段。只聊天和学习，不需要额外安装这些组件。</p>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.0/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.0.1/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
 <div>
 <details open><summary>只想聊天，要装什么？</summary><p>不用额外安装。解压包已含本地模型和运行环境。想使用云端语言服务，再到「模型」里填写自己的接口信息。</p></details>
 <details><summary>软件会自动升级吗？</summary><p>桃乐丝本身支持检查更新。第三方软件单独管理，默认不开启联网查版本。你可以按需查询 Edge、FFmpeg、ComfyUI Desktop；升级和原位修复都需逐项确认。新安装的 FFmpeg 和 ComfyUI 可请求安装位置，实际由安装器决定。</p></details>
