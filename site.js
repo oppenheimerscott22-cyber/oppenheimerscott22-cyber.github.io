@@ -36,7 +36,7 @@ async function sync(){
  const excluded=['tidedock','dorothy','blender-local-pipeline',owner+'.github.io'];
  const results=[];
  for(let i=1;i<=3;i++){
-  const res=await fetch('https://api.github.com/users/'+owner+'/repos?type=owner&sort=updated&per_page=100&page='+i,{credentials:'omit',referrerPolicy:'no-referrer'});
+  const res=await fetch('https://api.github.com/users/'+owner+'/repos?type=owner&sort=updated&per_page=100&page='+i,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(3500)});
   if(!res.ok)break;
   const rows=await res.json();
   for(const r of rows){
@@ -47,7 +47,9 @@ async function sync(){
  }
  results.forEach(addProject);filter()
 }
-sync().catch(()=>{});filter();
+// The built-in cards and downloads never depend on the GitHub API.
+if(location.protocol!=='file:' && navigator.onLine)sync().catch(()=>{});
+filter();
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const c=$('#orbit'),ctx=c.getContext('2d'),tau=2*Math.PI;
 let w,h,angle=.07,yaw=.2,pitch=0,aim=.2,tilt=0,shape=0,dest=0,drag=null,frame=0,prev=0,paused=motion.matches,onscreen=true;

@@ -164,3 +164,20 @@ body,header{transition:background-color .42s,color .28s}
 @media(max-width:720px){.list:not(.rows){display:flex;flex-direction:column}.hero{min-height:0}.art{height:76vw}.intro br{display:block}.rows .visual{display:none}.rows article{gap:14px}.cta,.secondary{font-size:14px}.hint{bottom:18px;font-size:10px}.line{font-size:11px}.list{margin-bottom:32px}footer{padding:32px 0}.hero{margin-bottom:16px}}
 @media(max-width:370px){.search input{width:60px}.nav nav{gap:9px}.buttons button{padding:6px}.secondary{font-size:13px;margin-left:6px}.cta{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Signature feature and the island preview share the catalog grid. */
+.mid p.signature{color:var(--ink);font-size:clamp(15px,1.1vw,18px);font-weight:650;line-height:1.5;margin-bottom:.45em}
+.islet{display:flex;position:absolute;top:17%;gap:5px;align-items:center;justify-content:center;z-index:1;width:100%;font:600 clamp(9px,.88vw,13px)/1.25 'Segoe UI',sans-serif;color:#f3faff}
+.islet span{display:flex;align-items:center;justify-content:center;padding:.46em .92em;background:linear-gradient(160deg,#162840e6,#020a13ef);box-shadow:0 5px 15px #081a3444,inset 0 1px 1px #fff6;border:1px solid #bee6ff4a;border-radius:30px;transition:transform .64s cubic-bezier(.2,.95,.2,1.16),opacity .45s}
+.islet span:nth-child(2){gap:.48em;z-index:1;min-width:23%}
+.islet span:last-child{color:#94e6ff}
+.islet i{width:.52em;height:.52em;border-radius:50%;background:#8ddaff;box-shadow:0 0 8px #0edbff}
+.tide img{width:18%;top:36%}
+.list:not(.rows) .links,.list.rows .links{column-gap:clamp(12px,1.3vw,24px);row-gap:12px;flex-wrap:wrap}
+.list .links a{white-space:nowrap}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .tide:not(:hover):not(:focus-visible) .islet span:first-child{transform:translateX(55%) scale(.88);opacity:.46}
+ .tide:not(:hover):not(:focus-visible) .islet span:last-child{transform:translateX(-55%) scale(.88);opacity:.46}
+}
+@media(max-width:980px){.rows .islet{top:20%}.rows .islet span:not(:nth-child(2)){display:none}.rows .tide img{top:41%;width:15%}}
+@media(max-width:720px){.islet{font-size:clamp(9px,2.8vw,13px)}.tide img{width:18%;top:36%}}
