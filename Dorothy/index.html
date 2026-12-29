@@ -22,6 +22,7 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 .install{border-top:1px solid var(--line);padding:38px 0;line-height:2}.install a,.meta a{text-decoration:underline;text-underline-offset:4px}
 .meta{color:var(--soft);font-size:13px;display:flex;flex-wrap:wrap;gap:3px 15px}.install ol{padding-left:1.5em}code{overflow-wrap:anywhere}
 .install h2{margin-bottom:16px}.install li+li{margin-top:7px}
+.install details{border-left:3px solid var(--line);padding:0 0 0 16px;margin:20px 0 24px}.install summary{cursor:pointer;width:fit-content;max-width:100%;font-weight:600}.install details code{display:block;user-select:all;line-height:1.6;margin-top:8px;font-size:14px;color:var(--soft)}
 @media(max-width:850px){.intro,.notes{grid-template-columns:1fr;gap:32px}h1 span{display:inline-block;margin-left:.35em}.intro p:not(.label){max-width:100%}}
 @media(max-width:520px){h1{font-size:12vw}.nav nav{gap:12px}.nav nav a{display:inline}.logo span{display:none}}
 .env{border-radius:22px;padding:clamp(22px,4vw,56px);margin:0 0 48px;background:#143b35;color:#f4fcf5;display:grid;grid-template-columns:4fr 5fr;gap:6%;align-items:start}
@@ -130,7 +131,7 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <h1>桃乐丝<span>Dorothy</span></h1>
 <p>有时想一起找办法，有时只想把话说完。第一次见面，桃乐丝没有和你的共同经历。要是她理解错了，你的纠正可以改变她下次的回应。</p>
 <div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#goals">目标演示 ↓</a><a href="#install">安装与升级 ↓</a></div>
-<div class="meta"><span>v2.2.0 · 免安装 ZIP</span><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip.sha256">SHA-256 校验</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0">发行说明 ↗</a></div>
+<div class="meta"><span>v2.2.0 · 免安装 ZIP · 404 MB</span><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip.sha256">SHA-256 校验</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0">发行说明 ↗</a></div>
 </div>
 <figure><a href="self-220.png"><img src="self-220.png" width="1246" height="813" alt="桃乐丝 2.2.0 生长页：一次纠正和一次确认，对话目标已经结束，四个编号可查证据"></a><figcaption>自我与目标 · 2.2.0 桌面实测，使用合成档案 · 点击放大</figcaption></figure>
 </section>
@@ -251,6 +252,7 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <ol><li>下载 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip">Windows x64 免安装版 2.2.0</a>。在下载目录打开 PowerShell，运行 <code>Get-FileHash .\Dorothy-2.2.0-windows-x64.zip</code>，与 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip.sha256">SHA-256 校验文件</a> 中的摘要核对，忽略字母大小写。</li>
 <li>首次使用，将 ZIP 完整解压到可写的文件夹，双击最外层的 <code>Dorothy.exe</code>。新个体从空白经历开始。已包含本地模型和运行环境，无需云端密钥。</li>
 <li>如需扩展功能，打开<a href="#environment">「环境管理中心」</a>，按需安装后点击「重新检测」。安装不会自动登录账号或开启发布。</li></ol>
+<details id="digest"><summary>核对 2.2.0 安装包 · 404,327,287 字节</summary><code aria-label="SHA-256">47c8b6ef3f125465ab05aa79719560ec54ba99577d7b0c31605a3bfbe4320086</code></details>
 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/main/continuity/README.md">专号与创作指南 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/latest">最新版本 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/issues">反馈问题 ↗</a>
 </section>
 </main>
