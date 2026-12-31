@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>桃乐丝 Dorothy 2.2.0 · 经历学习、自我认知与自主目标 | Oppen / Lab</title>
-<meta name="description" content="下载桃乐丝 Dorothy 2.2.0 Windows x64 免安装版。2.1 经历学习与 2.2 自我认知、短期对话目标联合更新。保留七层拟脑、本地档案和记忆星图。用一段虚构对话，看看她如何根据纠正调整下一次回应。">
+<title>桃乐丝 Dorothy 2.4.0 · 情境学习、相处复核与睡醒巩固 | Oppen / Lab</title>
+<meta name="description" content="桃乐丝 Dorothy 2.4.0 是一款 Windows 本地桌面伙伴。下载已含模型的免安装版，或在网页对比同一个体在两种话题下的回应。保留七层拟脑、记忆星图和原有档案。">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../site.css">
 <style>
 html{--ac:#26735d}html.dark{--ac:#91dabb}
@@ -117,6 +117,32 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 .year-metric strong{white-space:nowrap;font:600 clamp(28px,3.4vw,42px)/1.4 Arial,sans-serif}
 .year-metric strong span{color:var(--soft);font-size:.56em;font-weight:400}
 @media(max-width:850px){.year-test{grid-template-columns:1fr;gap:18px;padding:32px 0 44px}}
+.contexts h2{line-height:1.28;text-wrap:balance}
+.contexts .guide p+p{margin-top:12px}.contexts .guide a{display:inline-block;margin:18px 18px 0 0}
+.bench{padding:clamp(20px,3.4vw,38px);border:1px solid var(--line);border-radius:22px;background:#ecf1e8;min-width:0}
+.dark .bench{background:#1b2c28}
+.bench h3{margin:0;font-size:clamp(21px,2vw,27px);letter-spacing:-.025em}
+.bench .bench-meta,.bench .caption{font-size:14px;line-height:1.65;margin:7px 0 0}
+.bench-switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.bench-switch[hidden]{display:none}
+.bench-switch button{font:inherit;font-size:14px;line-height:1.5;padding:9px 14px;border-radius:22px;color:var(--ink);border:1px solid var(--soft);background:none;cursor:pointer}
+.bench-switch [aria-pressed=true]{background:#175442;color:#fff;border-color:#175442}
+.dark .bench-switch [aria-pressed=true]{background:#a7e2c6;color:#113c31;border-color:#a7e2c6}
+.bench-switch button:focus-visible,.bench summary:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.sample-plot{padding:21px 0 12px;--bar:#26735d}.dark .sample-plot{--bar:#91dabb}
+.sample-plot+.sample-plot{--bar:#5e63a4;padding-top:16px}.dark .sample-plot+.sample-plot{--bar:#c2bdfb}
+.sample-plot header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 12px;background:none;position:static;border:0;padding:0}
+.sample-plot header strong{font-size:18px}.sample-plot header span{color:var(--bar);font-weight:600;font-size:14px}
+.measure{display:grid;grid-template-columns:4em minmax(0,1fr) 4.3em;align-items:center;gap:10px;font-size:14px;line-height:1.6;margin-top:7px}
+.measure span{color:var(--soft)}.measure b{text-align:right;font-variant-numeric:tabular-nums}
+.rail,.rail i{height:9px;border-radius:20px}.rail{background:#d4ded6}.dark .rail{background:#324840}
+.rail i{display:block;background:var(--bar)}.base-line .rail i{background:#818e87}.dark .base-line .rail i{background:#879992}
+.bench details{font-size:14px;border-top:1px solid var(--line);margin-top:16px;padding-top:15px}
+.bench summary{cursor:pointer;color:var(--ac);font-weight:600}.bench details p{margin-top:10px}
+.bench details a{text-decoration:underline;text-underline-offset:3px}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;border-top:1px solid var(--line);padding:40px 0 48px}
+.topics small{color:var(--ac)}.topics h3{margin:8px 0;font-size:21px}.topics p{line-height:1.8;font-size:15px}
+@media(max-width:850px){.topics{grid-template-columns:1fr;gap:20px;padding:30px 0 38px}}
+@media(max-width:430px){.bench-switch button{padding:9px 12px}.measure{gap:6px;font-size:13px}.sample-plot header strong{font-size:17px}}
 </style>
 </head>
 <body>
@@ -129,11 +155,51 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <div>
 <p class="mono label"><i></i>02 / LOCAL AI &nbsp; · &nbsp; WINDOWS x64</p>
 <h1>桃乐丝<span>Dorothy</span></h1>
-<p>有时想一起找办法，有时只想把话说完。第一次见面，桃乐丝没有和你的共同经历。要是她理解错了，你的纠正可以改变她下次的回应。</p>
-<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#goals">目标演示 ↓</a><a href="#install">安装与升级 ↓</a></div>
-<div class="meta"><span>v2.2.0 · 免安装 ZIP · 404 MB</span><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip.sha256">SHA-256 校验</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.2.0">发行说明 ↗</a></div>
+<p>聊起今天的烦恼，想让她先听一听。说到画不完的画，又想请她出个主意。桃乐丝从空白经历开始，和你慢慢分辨这些时刻。</p>
+<div class="actions"><a class="cta" href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip">下载 Windows 版 <b>↓</b></a><a href="#context">情境对照 ↓</a><a href="#install">安装与升级 ↓</a></div>
+<div class="meta"><span>v2.4.0 · 免安装 ZIP · 404 MB</span><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip.sha256">SHA-256 校验</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/tag/v2.4.0">发行说明 ↗</a></div>
 </div>
-<figure><a href="self-220.png"><img src="self-220.png" width="1246" height="813" alt="桃乐丝 2.2.0 生长页：一次纠正和一次确认，对话目标已经结束，四个编号可查证据"></a><figcaption>自我与目标 · 2.2.0 桌面实测，使用合成档案 · 点击放大</figcaption></figure>
+<figure><a href="context-240.png"><img src="context-240.png" width="1264" height="821" alt="桃乐丝 2.4 生长页：只有一条可比较的反馈，证据不足时保留原判断。"></a><figcaption>生长 → 情境与巩固 · 合成档案实测 · 点击放大</figcaption></figure>
+</section>
+<section id="context" class="memory contexts" aria-labelledby="context-title">
+<div class="guide">
+<small>2.3 + 2.4 &nbsp; / &nbsp; 情境对照</small>
+<h2 id="context-title">同一个人，<br>换个话题呢？</h2>
+<p>在这组合成对话里，聊起风铃声时，倾听得到更多肯定。换成水彩画，给思路更受认可。两组反馈放在一起，差异反而不明显。</p>
+<p>桃乐丝没有预先学到“听到风铃就该安静”。只有在不同日子里，两组各积累了至少 12 条可比较的反馈，方向稳定又相反，她才按话题调整判断。</p>
+<a href="#goals">看一次纠正如何生效 ↓</a><a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.4.0/continuity/SITUATED.md">完整实验 ↗</a>
+</div>
+<div class="bench" role="group" aria-labelledby="bench-title">
+<h3 id="bench-title">她有多大概率先倾听？</h3>
+<p class="bench-meta">本地实测 · 合成经历 · 不是满意度评分</p>
+<div class="bench-switch" role="group" aria-label="选择反馈来源" hidden>
+<button type="button" data-history="0" aria-pressed="true">只用桌面</button>
+<button type="button" data-history="1" aria-pressed="false">加入专号反馈</button>
+</div>
+<div aria-live="polite" aria-atomic="true" id="context-report">
+<div class="sample-plot">
+<header><strong>风铃声</strong><span>增加 6.57 个百分点</span></header>
+<div class="measure base-line"><span>不分话题</span><div class="rail" aria-hidden="true"><i style="width:54.63%"></i></div><b>54.63%</b></div>
+<div class="measure"><span>区分话题</span><div class="rail" aria-hidden="true"><i style="width:61.20%"></i></div><b>61.20%</b></div>
+</div>
+<div class="sample-plot">
+<header><strong>水彩画</strong><span>减少 6.73 个百分点</span></header>
+<div class="measure base-line"><span>不分话题</span><div class="rail" aria-hidden="true"><i style="width:55.42%"></i></div><b>55.42%</b></div>
+<div class="measure"><span>区分话题</span><div class="rail" aria-hidden="true"><i style="width:48.69%"></i></div><b>48.69%</b></div>
+</div>
+<p class="caption" id="context-origin">24 条反馈都来自桌面。每一组内，只有情境判断的开关不同。</p>
+</div>
+<details><summary>这两组数字是怎么测的？</summary>
+<p>同一组内，档案、身体状态、问题和抽样值不变，只比较是否按话题区分反馈。百分点的差值按未取整的原始数据计算。两份历史各有 24 条反馈，不是往同一份历史追加私信。网页只回放<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.4.0/continuity/evidence/desktop-2402.json">已记录的实验结果</a>，不连接你的账号。</p></details>
+</div>
+</section>
+<section class="topics" aria-label="在桌面版按 Ctrl+3 查看生长">
+<div><small>CTRL + 3 &nbsp; / &nbsp; 相处复核</small><h3>原来的判断还准吗？</h3>
+<p>每 90 天回顾一次。她用之后 12 条可核对的反馈验证当时的判断。没有足够的新证据，就先搁置，不把沉默当成否定。</p></div>
+<div><small>唤醒 &nbsp; / &nbsp; 巩固</small><h3>睡醒后整理了什么？</h3>
+<p>叫醒后才整理回访时的精力和负荷预测。另一组测试中，修正影响的 89 对回访误差降低 3.20%；算上全部 1,560 对，平均只降低约 0.062%。</p></div>
+<div><small>专号 &nbsp; / &nbsp; 单独授权</small><h3>哪些反馈能算数？</h3>
+<p>QQ、抖音私信默认不参与情境学习。两边要分别授权，只有送达后的反馈才计入。对方明确拒收后，改显示号或换绑也不会恢复自动回复。</p></div>
 </section>
 <section id="goals" class="memory" aria-labelledby="goals-title">
 <div class="lead"><small>2.1 + 2.2 &nbsp; / &nbsp; 联合更新</small>
@@ -219,13 +285,13 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 </div>
 </section>
 <section class="year-test" aria-labelledby="year-title" id="year">
-<div><small>2.2.0 &nbsp; / &nbsp; 365 天模拟实验</small>
+<div><small>2.4.0 &nbsp; / &nbsp; 365 天复验</small>
 <h2 id="year-title">半年后，换一种相处节奏</h2>
 <p>让两个从空白开始的个体每天相遇两次。到第 180 天，把各自的档案复制一份。一份延续原来的回访规律，另一份改变回应方式和回访间隔之间的关系。第 365 天，用同一组 24 句话提问。</p>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.2.0/continuity/JOINT.md">实验方法和全部结果 ↗</a></div>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.4.0/continuity/SITUATED.md">实验方法和全部结果 ↗</a></div>
 <div><div class="year-metric"><span>原规律延续，倾向保持</span><strong>23 <span>/ 24</span></strong></div>
 <div class="year-metric"><span>回访规律改变，倾向反转</span><strong>18 <span>/ 24</span></strong></div>
-<p>两个个体共 2,200 轮合成对话，比较的是谁更倾向先听。24 句是同一批测试，不是 24 位真人。新网络只在规律改变的分支参与：61 对能核对的回访里，平均平方误差比当时的旧预测低 7.72%。这不代表聊天质量提高了同样的幅度。</p></div>
+<p>两个个体共 2,200 轮合成对话，比较的是谁更倾向先听。24 句是同一批测试，不是 24 位真人。这个作息下没有可计分的睡醒修正，不能把变化归功于睡眠。</p></div>
 </section>
 <section id="memory" class="memory" aria-labelledby="memory-title">
 <div class="guide"><small>1.9 &nbsp; / &nbsp; MEMORY ATLAS</small><h2 id="memory-title">记得，也能改口</h2>
@@ -233,13 +299,13 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 <ol><li><strong>找一段记忆</strong><p>在相处页输入 <code>回忆：银杏巷</code>。也可以在星图里查找关键词，点中心打开原始记录。</p></li>
 <li><strong>遇到不同说法</strong><p>同一个字段出现两个答案时，先标成「待核对」。点「写更正」不会自动发送，补好新内容再由你确认。</p></li>
 <li><strong>保留或排除</strong><p>问「你记住了什么？」可回看最近五条合适的收藏。2.0.1 修复了私密记录挤掉有效收藏的问题。排除的原话仍可从「经历」恢复。</p></li></ol>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.2.0/continuity/ATLAS.md">查看七层拟脑接入与验证 ↗</a></div>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.4.0/continuity/ATLAS.md">查看七层拟脑接入与验证 ↗</a></div>
 <figure><a href="corrections.png"><img src="corrections.png" width="1266" height="823" loading="lazy" alt="在星图中把两条先后说过的观测代号更正为月白，保留两条旧原话"></a><figcaption>更正后的记录仍可追溯 · <a href="atlas.png">查看原始星图 ↗</a></figcaption></figure>
 </section>
 <section class="env" id="environment" aria-labelledby="env-title">
 <div><small>1.8 → 1.9 &nbsp; / &nbsp; WINDOWS</small><h2 id="env-title">环境管理中心</h2>
 <p>「本机检测」检查电脑、模型和服务。「组件维护」可查版本、升级、修复。「资源调度」可以把新渲染留到电脑空闲或指定时段。只聊天和学习，不需要额外安装这些组件。</p>
-<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.2.0/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
+<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/v2.4.0/continuity/README.md#环境管理中心">查看完整配置指南 ↗</a></div>
 <div>
 <details open><summary>只想聊天，要装什么？</summary><p>不用额外安装。解压包已含本地模型和运行环境。想使用云端语言服务，再到「模型」里填写自己的接口信息。</p></details>
 <details><summary>软件会自动升级吗？</summary><p>桃乐丝本身支持检查更新。第三方软件单独管理，默认不开启联网查版本。你可以按需查询 Edge、FFmpeg、ComfyUI Desktop；升级和原位修复都需逐项确认。新安装的 FFmpeg 和 ComfyUI 可请求安装位置，实际由安装器决定。</p></details>
@@ -248,11 +314,11 @@ figcaption{margin-top:20px;font-size:13px;text-align:center}
 </div>
 </section>
 <section id="install" class="install"><h2>下载、校验与升级</h2>
-<p><strong>已有档案？</strong>先在「档案」备份，再打开「版本与更新」。下载完成后正常退出，重新打开原入口，保留 <code>local</code> 文件夹和备份。新版沿用已确认的记录，不会补造缺失的经历。</p>
-<ol><li>下载 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip">Windows x64 免安装版 2.2.0</a>。在下载目录打开 PowerShell，运行 <code>Get-FileHash .\Dorothy-2.2.0-windows-x64.zip</code>，与 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.2.0/Dorothy-2.2.0-windows-x64.zip.sha256">SHA-256 校验文件</a> 中的摘要核对，忽略字母大小写。</li>
+<p><strong>已有档案？</strong>先在「档案」备份，正常退出旧值守面板，再打开「版本与更新」。下载完成后正常退出，重新打开原入口，保留 <code>local</code> 文件夹和备份。新版沿用已确认的记录，不会补造缺失的经历。</p>
+<ol><li>下载 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip">Windows x64 免安装版 2.4.0</a>。在下载目录打开 PowerShell，运行 <code>Get-FileHash .\Dorothy-2.4.0-windows-x64.zip</code>，与 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/download/v2.4.0/Dorothy-2.4.0-windows-x64.zip.sha256">SHA-256 校验文件</a> 中的摘要核对，忽略字母大小写。</li>
 <li>首次使用，将 ZIP 完整解压到可写的文件夹，双击最外层的 <code>Dorothy.exe</code>。新个体从空白经历开始。已包含本地模型和运行环境，无需云端密钥。</li>
 <li>如需扩展功能，打开<a href="#environment">「环境管理中心」</a>，按需安装后点击「重新检测」。安装不会自动登录账号或开启发布。</li></ol>
-<details id="digest"><summary>核对 2.2.0 安装包 · 404,327,287 字节</summary><code aria-label="SHA-256">47c8b6ef3f125465ab05aa79719560ec54ba99577d7b0c31605a3bfbe4320086</code></details>
+<details id="digest"><summary>核对 2.4.0 安装包 · 404,359,931 字节</summary><code aria-label="SHA-256">5f64261e6ca37a1de528035d8e6edb6fa063e6e5379cf9e98da913be7add4d80</code></details>
 <a href="https://github.com/oppenheimerscott22-cyber/Dorothy/blob/main/continuity/README.md">专号与创作指南 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/releases/latest">最新版本 ↗</a>　<a href="https://github.com/oppenheimerscott22-cyber/Dorothy/issues">反馈问题 ↗</a>
 </section>
 </main>
@@ -318,5 +384,35 @@ sample.onkeydown=e=>{
 switches.forEach(button=>button.onclick=()=>choose(Number(button.dataset.run)));
 byId('reset').onclick=()=>choose(example);
 choose(0);
+</script>
+<script>
+// Unrounded paired results from the v2.4.0 desktop-2402 test. No remote calls.
+(()=>{
+ const histories=[
+  {source:'24 条反馈都来自桌面。每一组内，只有情境判断的开关不同。',
+   pairs:[[.5463130930142118,.6120137654701684],[.5541600185389931,.48687636132919476]]},
+  {source:'桌面、模拟 QQ 和模拟抖音私信各 8 条，共 24 条。三处绑定的是同一人。',
+   pairs:[[.5449715667402233,.6107280842462524],[.5527104385050994,.48541116001691287]]}
+ ];
+ const panel=document.querySelector('#context .bench'), controls=panel.querySelector('.bench-switch');
+ const buttons=controls.querySelectorAll('button'), plots=panel.querySelectorAll('.sample-plot');
+ function draw(n){
+  const {source,pairs}=histories[n];
+  buttons.forEach((el,index)=>el.setAttribute('aria-pressed',String(index===n)));
+  plots.forEach((plot,i)=>{
+   const delta=(pairs[i][1]-pairs[i][0])*100;
+   plot.querySelector('header span').textContent=(delta<0?'减少 ':'增加 ')+Math.abs(delta).toFixed(2)+' 个百分点';
+   plot.querySelectorAll('.measure').forEach((row,j)=>{
+    const value=(100*pairs[i][j]).toFixed(2)+'%';
+    row.querySelector('i').style.width=value;
+    row.querySelector('b').textContent=value;
+   });
+  });
+  panel.querySelector('#context-origin').textContent=source;
+ }
+ buttons.forEach(el=>el.addEventListener('click',()=>draw(Number(el.dataset.history))));
+ draw(0);
+ controls.hidden=false;
+})();
 </script>
 </body></html>
